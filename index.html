@@ -1,49 +1,62 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
 <head>
     <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Verduras Blanger</title>
-    <link rel="icon" href="assets/logo.png" type="image/x-icon">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f5f7f2">
+    <meta name="description" content="Previsão do tempo, radar de chuva e cotações para Campinas do Sul.">
+    <title>Verduras Blanger | Tempo e campo</title>
+    <link rel="icon" href="assets/logo.png" type="image/png">
+    <link rel="preconnect" href="https://api.open-meteo.com">
+    <link rel="preconnect" href="https://www.rainviewer.com">
     <link rel="stylesheet" href="style.css">
-
 </head>
-
 <body>
-    <nav class="navbar">
-        <ul>
-            <li><a href="#previsao">Previsão</a></li>
-            <li><a href="#nuvens">Nuvens</a></li>
-            <li><a href="#precos">Preços</a></li>
-        </ul>
+    <nav class="navbar" aria-label="Navegação principal">
+        <a class="brand" href="#inicio" aria-label="Verduras Blanger, início">
+            <img src="assets/logo.png" alt="" class="brand-logo">
+            <span>Verduras <strong>Blanger</strong></span>
+        </a>
+        <div class="nav-links">
+            <a href="#previsao">Previsão</a>
+            <a href="#radar">Radar de chuva</a>
+            <a href="#precos">Cotações</a>
+        </div>
     </nav>
-    
-    <header>
-        <h1>Verduras Blanger</h1>
-    </header>
-    
-    <main>
-        <section id="previsao">
-            <h1>Previsão para a semana:</h1>
-            <div id="cont_f6d8d432ac41788dcb5078fd027e2e51">
-                <script type="text/javascript" async src="https://www.tempo.com/wid_loader/f6d8d432ac41788dcb5078fd027e2e51"></script>
+
+    <main id="inicio">
+        <section class="section forecast-section" id="previsao">
+            <div class="section-heading">
+                <div><p class="eyebrow">CAMPINAS DO SUL · RS</p><h2>Previsão do tempo</h2></div>
+                <p class="updated" id="atualizacao">Carregando condições locais…</p>
+            </div>
+            <div class="current-card" id="condicoes-atuais" aria-live="polite">
+                <div class="current-main"><span class="weather-icon" id="icone-atual">⛅</span><div><p class="muted">Agora</p><p class="temperature"><span id="temperatura">--</span><span>°</span></p><p class="condition" id="descricao-atual">Buscando previsão…</p></div></div>
+                <div class="weather-details">
+                    <div class="detail"><span class="detail-icon">💧</span><div><span class="muted">Umidade</span><strong id="umidade">--%</strong></div></div>
+                    <div class="detail"><span class="detail-icon">🌬️</span><div><span class="muted">Vento</span><strong id="vento">-- km/h</strong></div></div>
+                    <div class="detail"><span class="detail-icon">🌧️</span><div><span class="muted">Chuva hoje</span><strong id="chuva-hoje">-- mm</strong></div></div>
+                </div>
+            </div>
+            <div class="forecast-card">
+                <div class="card-heading"><div><p class="eyebrow">PRÓXIMOS DIAS</p><h3>Uma semana à frente</h3></div><span class="small-note">Temperatura, chance e volume de chuva</span></div>
+                <div class="forecast-grid" id="previsao-semanal" aria-live="polite"><p class="loading">Carregando previsão…</p></div>
+                <p class="source-note">Dados meteorológicos: <a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a></p>
             </div>
         </section>
-        
-        <section id="nuvens">
-            <h1>Nuvens:</h1>
-            <iframe src="https://www.rainviewer.com/map.html?loc=-27.7249,-52.622,9.581173514331244&oFa=0&oC=true&oU=0&oCS=1&oF=0&oAP=0&c=3&o=83&lm=1&layer=radar&sm=1&sn=1&hu=false" width="100%" frameborder="0" style="border:0;height:50vh;" allowfullscreen></iframe>
+
+        <section class="section" id="radar">
+            <div class="section-heading"><div><p class="eyebrow">ACOMPANHE A CHUVA</p><h2>Radar ao vivo</h2></div><p class="updated">RainViewer · Campinas do Sul</p></div>
+            <div class="map-frame"><iframe title="Radar de chuva RainViewer em Campinas do Sul" src="https://www.rainviewer.com/map.html?loc=-27.7249,-52.622,9.581173514331244&oFa=0&oC=true&oU=0&oCS=1&oF=0&oAP=0&c=3&o=83&lm=1&layer=radar&sm=1&sn=1&hu=false" loading="lazy" allowfullscreen></iframe></div>
+            <p class="source-note">Mapa de radar fornecido por <a href="https://www.rainviewer.com/" target="_blank" rel="noopener">RainViewer</a>.</p>
         </section>
-        
-        <section id="precos">
-            <h1>Preços:</h1>
-            <iframe src="https://www.agron.com.br/widget/cotacao.php" width="250px" height="280px" scrolling="no" frameborder="0"></iframe>
+
+        <section class="section prices-section" id="precos">
+            <div class="section-heading"><div><p class="eyebrow">MERCADO</p><h2>Cotações agrícolas</h2></div></div>
+            <div class="price-card"><div><h3>Preços para acompanhar</h3><p>Consulte as cotações agrícolas atualizadas.</p><a class="text-link" href="https://www.agron.com.br/" target="_blank" rel="noopener">Acessar cotações <span aria-hidden="true">↗</span></a></div><iframe title="Widget de cotações agrícolas" src="https://www.agron.com.br/widget/cotacao.php" loading="lazy" scrolling="no"></iframe></div>
         </section>
     </main>
-    
+    <footer><span>Verduras Blanger</span><span>Informação local para apoiar o seu dia no campo.</span></footer>
     <script src="script.js"></script>
 </body>
-
-</html
+</html>
